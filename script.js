@@ -1,5 +1,5 @@
 const quizData = [
-{
+ {
     question: "An opening in a wall, floor, or roof-ceiling construction that is fitted with a fire assembly having the required fire-resistance rating for its location and use.",
     answer: "PROTECTED OPENING"
 },
@@ -37,7 +37,7 @@ const quizData = [
     },
     {
     question: "A system of thermostats or other approved sensors for detecting the presence of fire and automatically signaling an alarm.",
-    answer: "Fire Detection System"
+    answer: "Fire-Detection System"
     },
     {
     question: "An electronic fire alarm that is acted by the presence of smoke",
@@ -56,12 +56,12 @@ const quizData = [
     answer: "Dry Standpipe"
     },
     {
-    question: "AA heavy-duty hose for use in fighting fires, connected to a standpipe or fire hydrant.",
+    question: "A heavy-duty hose for use in fighting fires, connected to a standpipe or fire hydrant.",
     answer: "Fire Hose"
     },
     {
     question: "An upright pipe with one or more nozzles or spouts for drawing water from a main, esp. for fighting fires. Also called a fire hydrant, fireplug.",
-    answer: "Fire Hydrant"
+    answer: "Hydrant"
     },
     {
     question: "A pump that provides the required water pressure in a standpipe or sprinkler system when the pressure in the system drops below a preselected value",
@@ -69,7 +69,7 @@ const quizData = [
     },
     {
     question: "Apparatus for automatically extinguishing fires in a building consisting of a system of pipes in or below the ceilings, connected to a suitable water supply, and supplied with valves or sprinkler heads made to open automatically at a certain temperature",
-    answer: "Fire Sprinkler System"
+    answer: "Sprinkler System"
     },
     {
     question: "Of or pertaining to a building or building area that has or is protected by a properly maintained sprinkler system",
@@ -81,15 +81,15 @@ const quizData = [
     },
     {
     question: "A system of devices and equipment that automatically detects a fire and discharges an approved fire-extinguishing agent onto or in the area of a fire.",
-    answer: "AUTOMATIC FIRE EXTINQUISHING SYSTEM"
+    answer: "AUTOMATIC FIRE-EXTINGUISHING SYSTEM"
     },
     {
     question: "A sprinkler system containing water at sufficient pressure to provide an immediate, continuous discharge through sprinkler heads that open automatically in the event of fire",
-    answer: "Wet Pipe System"
+    answer: "Wet-Pipe System"
     },
     {
     question: "A sprinkler system containing pressurized air that is released when a sprinkler head opens in the event of fire, allowing water to flow through the piping and out the opened nozzle. Dry-pipe systems are used where the piping is subject to freezing",
-    answer: "Dry Pipe System"
+    answer: "Dry-Pipe System"
     },
     {
         question: " dry-pipe sprinkler system through which water flow is controlled by a valve operated by fire detection devices more sensitive than those in the sprinkler heads. Preaction systems are used when an accidental discharge would damage valuable materials.",
@@ -174,17 +174,72 @@ function sendAnswer(questionIndex) {
     const qIdx = quizOrder[questionIndex];
     const userAnswer = input.value.trim().toLowerCase();
     const correctAnswer = quizData[qIdx].answer.trim().toLowerCase();
+        // Accept alternate answer for AUTOMATIC FIRE-EXTINGUISHING SYSTEM 
+        let isCorrect = false;
+        if (correctAnswer === 'automatic fire-extinguishing system') {
+            if (userAnswer === 'automatic fire extinguishing system') {
+                isCorrect = true;
+            }
+        }
+        // Accept alternate answers for DRY-PIPE SYSTEM 
+        if (correctAnswer === 'dry-pipe system') {
+            if (userAnswer === 'dry pipe system') {
+                isCorrect = true;
+            }
+        }
+        // Accept alternate answers for WET-PIPE SYSTEM 
+        if (correctAnswer === 'wet-pipe system') {
+            if (userAnswer === 'wet pipe system') {
+                isCorrect = true;
+            }
+        }
+        // Accept alternate answers for FIRE-RESISTANCE RATING
+        if (correctAnswer === 'fire-resistance rating') {
+            if (userAnswer === 'fire resistance rating') {
+                isCorrect = true;
+            }
+        }
+        // Accept alternate answers for FIRE-DETECTION SYSTEM 
+        if (correctAnswer === 'fire-detection system') {
+            if (userAnswer === 'fire detection system') {
+                isCorrect = true;
+            }
+        }
+        // Accept alternate answers for FUEL-CONTRIBUTION RATING 
+        if (correctAnswer === 'fuel-contribution rating') {
+            if (userAnswer === 'fuel contribution rating') {
+                isCorrect = true;
+            }
+        }
+            // Accept alternate answers for SPRAY-ON FIREPROOFING
+            if (correctAnswer === 'spray-on fireproofing') {
+                if (userAnswer === 'spray on fireproofing' || userAnswer === 'spray on fire proofing') {
+                    isCorrect = true;
+                }
+            }
+            // Accept alternate answers for SPRAY-ON FIREPROOFING
+            if (correctAnswer === 'spray-on fireproofing') {
+                if (userAnswer === 'spray on fireproofing' || userAnswer === 'spray on fire proofing') {
+                    isCorrect = true;
+                }
+            }
+            // Accept alternate answers for FIREPROOFING 
+            if (correctAnswer === 'fireproofing') {
+                if (userAnswer === 'fire proofing') {
+                    isCorrect = true;
+                }
+            }
     if (userAnswer !== "") {
         input.disabled = true;
-        if (userAnswer === correctAnswer) {
-            feedbackEl.textContent = 'Correct!';
-            feedbackEl.style.color = '#2e7d32';
-            input.classList.add('correct');
-        } else {
-            feedbackEl.textContent = `Incorrect. Correct answer: ${quizData[qIdx].answer}`;
-            feedbackEl.style.color = '#c62828';
-            input.classList.add('wrong');
-        }
+            if (userAnswer === correctAnswer || userAnswer.replace(/\s+/g, " ") === correctAnswer.replace(/\s+/g, " ") || isCorrect) {
+                feedbackEl.textContent = 'Correct!';
+                feedbackEl.style.color = '#2e7d32';
+                input.classList.add('correct');
+            } else {
+                feedbackEl.textContent = `Incorrect. Correct answer: ${quizData[qIdx].answer}`;
+                feedbackEl.style.color = '#c62828';
+                input.classList.add('wrong');
+            }
         setTimeout(() => {
             if (questionIndex < quizData.length - 1) {
                 const questions = document.querySelectorAll('.question-container');
@@ -195,13 +250,6 @@ function sendAnswer(questionIndex) {
                 // Focus the next input if not already answered
                 const nextInput = document.getElementById(`input-${currentQuestion}`);
                 if (nextInput && !nextInput.disabled) nextInput.focus();
-            } else {
-                // On last question, ensure submit button is visible and enabled
-                const submitBtn = document.querySelector('.submit-btn');
-                if (submitBtn) {
-                    submitBtn.style.display = 'block';
-                    submitBtn.disabled = false;
-                }
             }
         }, 500);
     } else {
@@ -219,16 +267,59 @@ function checkAnswers() {
         const userAnswer = (input ? input.value.trim().toLowerCase() : "");
         const qIdx = quizOrder[index];
         const correctAnswer = quizData[qIdx].answer.trim().toLowerCase();
+            // Accept alternate answer for LIQUID-FILLED COLUMN
+            let isCorrect = false;
+            if (correctAnswer === 'liquid-filled column') {
+                if (userAnswer === 'liquid filled column') {
+                    isCorrect = true;
+                }
+            }
+            // Accept alternate answers for SMOKE-DEVELOPED RATING
+            if (correctAnswer === 'smoke-developed rating') {
+                if (userAnswer === 'smoke developed rating') {
+                    isCorrect = true;
+                }
+            }
+            // Accept alternate answers for FIRE-RATED
+            if (correctAnswer === 'fire-rated') {
+                if (userAnswer === 'fire rated') {
+                    isCorrect = true;
+                }
+            }
+            // Accept alternate answers for FIRE-RESISTANCE RATING
+            if (correctAnswer === 'fire-resistance rating') {
+                if (userAnswer === 'fire resistance rating') {
+                    isCorrect = true;
+                }
+            }
+            // Accept alternate answers for FLAME-SPREAD RATING
+            if (correctAnswer === 'flame-spread rating') {
+                if (userAnswer === 'flame spread rating') {
+                    isCorrect = true;
+                }
+            }
+            // Accept alternate answers for SPRAY-ON FIREPROOFING 
+            if (correctAnswer === 'spray-on fireproofing') {
+                if (userAnswer === 'spray on fireproofing') {
+                    isCorrect = true;
+                }
+            }
+            // Accept alternate answers for FIREPROOFING 
+            if (correctAnswer === 'fireproofing') {
+                if (userAnswer === 'fire proofing') {
+                    isCorrect = true;
+                }
+            }
         input.disabled = true;
         const feedbackEl = document.getElementById(`feedback-${index}`);
-        if (userAnswer === correctAnswer) {
-            score++;
-            feedbackEl.textContent = 'Correct!';
-            feedbackEl.style.color = '#2e7d32';
-        } else {
-            feedbackEl.textContent = `Incorrect. Correct answer: ${quizData[qIdx].answer}`;
-            feedbackEl.style.color = '#c62828';
-        }
+            if (userAnswer === correctAnswer || userAnswer.replace(/\s+/g, " ") === correctAnswer.replace(/\s+/g, " ") || isCorrect) {
+                score++;
+                feedbackEl.textContent = 'Correct!';
+                feedbackEl.style.color = '#2e7d32';
+            } else {
+                feedbackEl.textContent = `Incorrect. Correct answer: ${quizData[qIdx].answer}`;
+                feedbackEl.style.color = '#c62828';
+            }
     });
 
     // Hide all questions
